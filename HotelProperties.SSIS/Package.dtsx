@@ -1,0 +1,3291 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/19/2026 11:53:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CTSI-007126"
+  DTS:CreatorName="CT\duilic"
+  DTS:DTSID="{5D15164C-43E1-4F23-B1D7-36D8CBD55CB1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="9242"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{4B8156F9-8256-4B80-91A0-B3C18C19ADDF}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+      DTS:CreationName="DynamicsCRM"
+      DTS:DTSID="{D6DC29A1-5359-4202-ABAC-25D083AB9953}"
+      DTS:ObjectName="Dynamics CRM Connection Manager">
+      <DTS:ObjectData>
+        <CrmConnectionManager
+          ConnectionString="AuthenticationType=OAuth;ServiceEndpoint=WebAPI;UserName=be-ternatrial@beternatrial315@gmail.com;Domain=;ServerUrl=https://org4b2a940e.crm3.dynamics.com;ProxyUsername=;ProxyMode=NoProxy;ProxyServer=;ProxyServerPort=0;BypassProxyOnLocal=False;HomeRealmUri=;ApiVersion=;OAuthType=InteractiveLogin;AuthorizationServerUrl=;ServiceResource=;ServiceTimeout=120;RetryOnIntermittentErrors=True;IgnoreCertificateErrors=False;TimezoneConversionEngine=Auto;HttpCertificateThumbprint=;HttpCustomHeaders={}"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{97D47FB3-0F1F-4C10-9F5B-30D0E2D595EF}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\duilic\AppData\Local\Temp\CRM_4 - Properties.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Upsert Error Log Connection]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{62DCDA7B-058F-40BD-B3C0-16FC5EF7A518}"
+      DTS:ObjectName="Upsert Error Log Connection">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="9242"
+          DTS:Unicode="True"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1250"
+          DTS:ConnectionString="C:\Users\duilic\source\repos\HotelProperties.SSIS\HotelProperties.SSIS\UpsertErrors.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Property ID"
+              DTS:DTSID="{4CA55857-04A6-44D0-BC8F-1024B9F25E5F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Property Name"
+              DTS:DTSID="{C7D05EA5-0B3D-4706-82D0-AEFD437687D2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Property Type"
+              DTS:DTSID="{1C3254AA-F7A2-4855-8347-015F247E5772}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Number of Rooms"
+              DTS:DTSID="{D274BE79-9D50-4D4D-892C-705CC9271E87}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Location"
+              DTS:DTSID="{D9922051-AEE8-4FD5-8634-7D8D35FEF401}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Average Daily Rate (USD)"
+              DTS:DTSID="{4672006E-62EC-4718-AB68-6F53A6D2ACAA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Rating (Stars)"
+              DTS:DTSID="{63F2C848-97FE-4242-AE77-F3E1CCEB21AE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActiveStateCode"
+              DTS:DTSID="{B0BC6400-6986-427B-96FD-179EA36CAC00}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActiveStatusCode"
+              DTS:DTSID="{62773758-6351-4C27-8769-4D61624311DF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="5"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NormalizedRating"
+              DTS:DTSID="{3C6F2E00-8135-4D07-8F7A-4D379C7F3537}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{72866D94-405B-4DC8-9502-B5F667167A32}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{DB005653-EB8F-409C-AFA3-5E1E3B2F00D4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="2048"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorMessage"
+              DTS:DTSID="{879B6E88-A00F-4EF9-BBF2-DD787F73778F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="6"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorOperation"
+              DTS:DTSID="{D16352E3-BC55-492E-B436-03DD77BDFD63}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorLoggedAt"
+              DTS:DTSID="{3D11391E-69A3-412A-8B10-D62FFE445A66}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Deactivate Properties Missing from Excel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{22B39BCC-C32D-477A-B880-78B335418229}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Deactivate Properties Missing from Excel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Extract data from Microsoft Dynamics 365 CE/CRM."
+              name="Active Dataverse Properties"
+              usesDispositions="true"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of source data from Microsoft Dynamics CRM."
+                  expressionType="Notify"
+                  name="SourceType"
+                  typeConverter="KingswaySoft.IntegrationToolkit.DynamicsCrm.SourceType">1</property>
+                <property
+                  dataType="System.String"
+                  description="Dynamics CRM entity to retrieve data from."
+                  expressionType="Notify"
+                  name="SourceEntity"></property>
+                <property
+                  dataType="System.String"
+                  description="FetchXML statement."
+                  expressionType="Notify"
+                  name="FetchXML">&lt;fetch&gt;
+  &lt;entity name="crm4_property"&gt;
+    &lt;attribute name="crm4_propertyid" /&gt;
+    &lt;attribute name="crm4_externalpropertyid" /&gt;
+    &lt;filter type="and"&gt;
+      &lt;condition attribute="statecode" operator="eq" value="0" /&gt;
+    &lt;/filter&gt;
+  &lt;/entity&gt;
+&lt;/fetch&gt;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the batch size of the query."
+                  expressionType="Notify"
+                  name="BatchSize">2000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the maximum number of rows to be returned from the Dynamics 365/CRM server (Specify 0 to read all satisfying records)."
+                  expressionType="Notify"
+                  name="MaxRowsReturned">0</property>
+                <property
+                  dataType="System.Null"
+                  description="The caller to be used for CRM impersonation when reading from CRM server."
+                  expressionType="Notify"
+                  name="ImpersonateAs" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the output timezone for CRM datetime fields."
+                  expressionType="Notify"
+                  name="OutputTimezone">0</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.DynamicsCrm.CrmSourceComponent</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Connections[DynamicsCRM]"
+                  connectionManagerID="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  description="Dynamics CRM Connection Manager"
+                  name="DynamicsCRM" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output]"
+                  name="Primary Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].ExternalColumns[crm4_externalpropertyid]"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]"
+                      name="crm4_externalpropertyid"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_propertyid]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].ExternalColumns[crm4_propertyid]"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_propertyid]"
+                      name="crm4_propertyid"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].ExternalColumns[crm4_externalpropertyid]"
+                      dataType="wstr"
+                      length="20"
+                      name="crm4_externalpropertyid" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].ExternalColumns[crm4_propertyid]"
+                      dataType="guid"
+                      name="crm4_propertyid" />
+                  </externalMetadataColumns>
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input].Columns[ExcelPropertyID]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="ExcelPropertyID"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[ExcelPropertyID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[MissingFromExcel]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="MissingFromExcel"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[ExcelPropertyID]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(ExcelPropertyID)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Current Excel Property IDs"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Properties$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Property ID]"
+                      length="255"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]"
+                      name="Property ID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property ID" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Property Name]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Name" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Property Type]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Type" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Number of Rooms]"
+                      dataType="r8"
+                      name="Number of Rooms" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Location]"
+                      dataType="wstr"
+                      length="255"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Average Daily Rate (USD)]"
+                      dataType="r8"
+                      name="Average Daily Rate (USD)" />
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].ExternalColumns[Rating (Stars)]"
+                      dataType="wstr"
+                      length="255"
+                      name="Rating (Stars)" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Error Output].Columns[Property ID]"
+                      name="Property ID" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Populate data into Microsoft Dynamics 365 CE/CRM."
+              name="Deactivate Property in Dataverse"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Destination entity to write data."
+                  expressionType="Notify"
+                  name="DestinationEntity">crm4_property</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how data is written to CDS/Dynamics CRM server."
+                  name="ActionType"
+                  typeConverter="KingswaySoft.IntegrationToolkit.DynamicsCrm.DestinationActionType">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the values of CDS/CRM lookup fields should be removed if the reference records cannot be found. "
+                  expressionType="Notify"
+                  name="RemoveUnresolvableReferences">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether duplicate detection should be enabled when creating or updating CDS/CRM records. Duplicate records are determined by the duplicate detection rules and settings defined in CDS or Microsoft Dynamics CRM server."
+                  expressionType="Notify"
+                  name="EnableSystemDuplicateDetection">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the matching criteria to be used when performing an update or upsert. "
+                  expressionType="Notify"
+                  name="RecordMatchingCriteria"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.RecordMatchingCriteria">1</property>
+                <property
+                  dataType="System.String"
+                  description="Specify the key fields to be used to determine the matching records that exist in CDS/CRM for either Upsert/Update action or source duplicate optimization."
+                  expressionType="Notify"
+                  name="RecordMatchingKeyFields"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to ignore those NULL-valued fields."
+                  expressionType="Notify"
+                  name="IgnoreNullValuedFields">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to ignore those fields that have no value changes in the target system. "
+                  expressionType="Notify"
+                  name="IgnoreUnchangedFields">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specify whether to remove those invalid characters before writing to CDS/CRM."
+                  expressionType="Notify"
+                  name="RemoveInvalidCharacters">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specify the flag field(s) that are used to track the source of changes. The field(s) will not posted to CDS/CRM server unless there are changes to other fields if specified. &quot;Ignore Unchange Fields&quot; option is required in order for the specified flag field(s) to work. "
+                  expressionType="Notify"
+                  name="ChangeFlagFields"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies what action will be taken when multiple matches are found with Upsert action."
+                  expressionType="Notify"
+                  name="HandlingOfMultipleMatches"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.HandlingOfMultipleMatches">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify whether to use optimizations when there are duplicate records form the source system."
+                  expressionType="Notify"
+                  name="OptimizationOnSourceDuplicates"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.OptimizationOnSourceDuplicates">0</property>
+                <property
+                  dataType="System.String"
+                  description="Workflow or action to be executed."
+                  expressionType="Notify"
+                  name="WorkflowAction"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of records to be sent to CDS/Dynamics CRM server in each service call."
+                  expressionType="Notify"
+                  name="BatchSize">100</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the total number or concurrent threads to write to CDS/CRM server simultaneously. "
+                  expressionType="Notify"
+                  name="ConcurrentWritingThreadsInTotal">20</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether datetime values should be sent to CDS/CRM server in UTC format."
+                  expressionType="Notify"
+                  name="SendDateTimeInUtcFormat">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specify whether to bypass synchronous logic, asynchronous logic or, both during writing. "
+                  expressionType="Notify"
+                  name="BypassBusinessLogicExecution"></property>
+                <property
+                  dataType="System.String"
+                  description="Specify the registered plug-in steps that should be bypassed during runtime instead of all synchronous and asynchronous custom logic. "
+                  expressionType="Notify"
+                  name="BypassBusinessLogicExecutionStepIds"></property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.DynamicsCrm.CrmDestinationComponent</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specify whether to use those homogeneous batch operation messages (such as CreateMultiple, UpdateMultiple, DeleteMultiple, etc.) for more efficient batch writing (if supported). "
+                  expressionType="Notify"
+                  name="UseHomogeneousBatchOperationMessages">true</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Connections[DynamicsCRM]"
+                  connectionManagerID="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  description="Dynamics CRM Connection Manager"
+                  name="DynamicsCRM" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].Columns[CRMRecordID]"
+                      cachedDataType="guid"
+                      cachedName="CRMRecordID"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_propertyid]"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[CRMRecordID]" />
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].Columns[InactiveStateCode]"
+                      cachedDataType="i4"
+                      cachedName="InactiveStateCode"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[statecode]"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStateCode]" />
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].Columns[InactiveStatusCode]"
+                      cachedDataType="i4"
+                      cachedName="InactiveStatusCode"
+                      externalMetadataColumnId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[statuscode]"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStatusCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_averagedailyrateusd]"
+                      dataType="decimal"
+                      name="crm4_averagedailyrateusd"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Money</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_externalpropertyid]"
+                      dataType="wstr"
+                      length="20"
+                      name="crm4_externalpropertyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_location]"
+                      dataType="wstr"
+                      length="200"
+                      name="crm4_location">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_numberofrooms]"
+                      dataType="i4"
+                      name="crm4_numberofrooms">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_propertyid]"
+                      dataType="guid"
+                      name="crm4_propertyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Uniqueidentifier</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes">crm4_property</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_propertyname]"
+                      dataType="wstr"
+                      length="200"
+                      name="crm4_propertyname">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_propertytype]"
+                      dataType="wstr"
+                      length="100"
+                      name="crm4_propertytype">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[crm4_ratingstars]"
+                      dataType="decimal"
+                      name="crm4_ratingstars"
+                      scale="1">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Decimal</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[modifiedby]"
+                      dataType="guid"
+                      name="modifiedby">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Lookup</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes">systemuser</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[statecode]"
+                      dataType="i4"
+                      name="statecode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">State</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[statuscode]"
+                      dataType="i4"
+                      name="statuscode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Status</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[timezoneruleversionnumber]"
+                      dataType="i4"
+                      name="timezoneruleversionnumber">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[transactioncurrencyid]"
+                      dataType="guid"
+                      name="transactioncurrencyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Lookup</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes">transactioncurrency</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input].ExternalColumns[utcconversiontimezonecode]"
+                      dataType="i4"
+                      name="utcconversiontimezonecode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Default Output]"
+                  exclusionGroup="1"
+                  name="Default Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Default Output].Columns[SavedRecordId]"
+                      dataType="guid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Default Output].Columns[SavedRecordId]"
+                      name="SavedRecordId" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Default Output].Columns[IsNew]"
+                      dataType="bool"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Default Output].Columns[IsNew]"
+                      name="IsNew" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True" />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Error Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="2048"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Outputs[Error Output].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Merge Join"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input].Columns[CRMPropertyIDNormalized]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CRMPropertyIDNormalized"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[CRMPropertyIDNormalized]" />
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input].Columns[crm4_propertyid]"
+                      cachedDataType="guid"
+                      cachedName="crm4_propertyid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[crm4_propertyid]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Right Input].Columns[ExcelPropertyIDNormalized]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="ExcelPropertyIDNormalized"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output].Columns[ExcelPropertyIDNormalized]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output]"
+                  isSorted="true"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[CRMPropertyID]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[CRMPropertyID]"
+                      name="CRMPropertyID"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input].Columns[CRMPropertyIDNormalized]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[ExcelPropertyID]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[ExcelPropertyID]"
+                      name="ExcelPropertyID">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Right Input].Columns[ExcelPropertyIDNormalized]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[CRMRecordID]"
+                      dataType="guid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output].Columns[CRMRecordID]"
+                      name="CRMRecordID">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input].Columns[crm4_propertyid]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Normalize CRM Property ID"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Inputs[Data Conversion Input].Columns[crm4_externalpropertyid]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="crm4_externalpropertyid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output].Columns[CRMPropertyIDNormalized]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output].Columns[CRMPropertyIDNormalized]"
+                      name="CRMPropertyIDNormalized"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Normalize Excel Property ID"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Inputs[Data Conversion Input].Columns[Property ID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property ID"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output].Columns[ExcelPropertyIDNormalized]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output].Columns[ExcelPropertyIDNormalized]"
+                      name="ExcelPropertyIDNormalized"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Property Inactive"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStateCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStateCode]"
+                      name="InactiveStateCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)1</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStatusCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output].Columns[InactiveStatusCode]"
+                      name="InactiveStatusCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)2</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)2</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort CRM Property IDs"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Inputs[Sort Input].Columns[crm4_externalpropertyid]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="crm4_externalpropertyid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Inputs[Sort Input].Columns[crm4_propertyid]"
+                      cachedDataType="guid"
+                      cachedName="crm4_propertyid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_propertyid]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Inputs[Sort Input].Columns[CRMPropertyIDNormalized]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CRMPropertyIDNormalized"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output].Columns[CRMPropertyIDNormalized]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[crm4_externalpropertyid]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[crm4_externalpropertyid]"
+                      name="crm4_externalpropertyid">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_externalpropertyid]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[crm4_propertyid]"
+                      dataType="guid"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[crm4_propertyid]"
+                      name="crm4_propertyid">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output].Columns[crm4_propertyid]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[CRMPropertyIDNormalized]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output].Columns[CRMPropertyIDNormalized]"
+                      name="CRMPropertyIDNormalized"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output].Columns[CRMPropertyIDNormalized]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Excel Property IDs"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Inputs[Sort Input].Columns[Property ID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property ID"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Inputs[Sort Input].Columns[ExcelPropertyIDNormalized]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="ExcelPropertyIDNormalized"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output].Columns[ExcelPropertyIDNormalized]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output].Columns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output].Columns[Property ID]"
+                      name="Property ID">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output].Columns[Property ID]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output].Columns[ExcelPropertyIDNormalized]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output].Columns[ExcelPropertyIDNormalized]"
+                      name="ExcelPropertyIDNormalized"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output].Columns[ExcelPropertyIDNormalized]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Data Conversion Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Inputs[Sort Input]"
+              name="Data Conversion Output"
+              startId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Data Conversion Output1]"
+              endId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Inputs[Sort Input]"
+              name="Data Conversion Output"
+              startId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Derived Column Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse.Inputs[Input]"
+              name="Derived Column Output"
+              startId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Excel Source Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs.Outputs[Excel Source Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Merge Join Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Conditional Split.Inputs[Conditional Split Input]"
+              name="Merge Join Output"
+              startId="Package\Deactivate Properties Missing from Excel\Merge Join.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[MissingFromExcel]"
+              endId="Package\Deactivate Properties Missing from Excel\Set Property Inactive.Inputs[Derived Column Input]"
+              name="MissingFromExcel"
+              startId="Package\Deactivate Properties Missing from Excel\Conditional Split.Outputs[MissingFromExcel]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Primary Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID.Inputs[Data Conversion Input]"
+              name="Primary Output"
+              startId="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties.Outputs[Primary Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Sort Output]"
+              endId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Left Input]"
+              name="Sort Output"
+              startId="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs.Outputs[Sort Output]" />
+            <path
+              refId="Package\Deactivate Properties Missing from Excel.Paths[Sort Output1]"
+              endId="Package\Deactivate Properties Missing from Excel\Merge Join.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Upsert Properties from Excel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F49A55E7-E596-4474-A1B7-E96660ADA74A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Upsert Properties from Excel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Upsert Properties from Excel\Add Upsert Error Context"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add Upsert Error Context"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Add Upsert Error Context.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorOperation]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="6"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorOperation]"
+                      name="ErrorOperation"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"Upsert"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Upsert"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorLoggedAt]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorLoggedAt]"
+                      name="ErrorLoggedAt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Add Upsert Error Context.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Upsert Properties from Excel\Dynamics CRM Destination"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Populate data into Microsoft Dynamics 365 CE/CRM."
+              name="Dynamics CRM Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Destination entity to write data."
+                  expressionType="Notify"
+                  name="DestinationEntity">crm4_property</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how data is written to CDS/Dynamics CRM server."
+                  name="ActionType"
+                  typeConverter="KingswaySoft.IntegrationToolkit.DynamicsCrm.DestinationActionType">5</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the values of CDS/CRM lookup fields should be removed if the reference records cannot be found. "
+                  expressionType="Notify"
+                  name="RemoveUnresolvableReferences">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether duplicate detection should be enabled when creating or updating CDS/CRM records. Duplicate records are determined by the duplicate detection rules and settings defined in CDS or Microsoft Dynamics CRM server."
+                  expressionType="Notify"
+                  name="EnableSystemDuplicateDetection">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the matching criteria to be used when performing an update or upsert. "
+                  expressionType="Notify"
+                  name="RecordMatchingCriteria"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.RecordMatchingCriteria">4</property>
+                <property
+                  dataType="System.String"
+                  description="Specify the key fields to be used to determine the matching records that exist in CDS/CRM for either Upsert/Update action or source duplicate optimization."
+                  expressionType="Notify"
+                  name="RecordMatchingKeyFields"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to ignore those NULL-valued fields."
+                  expressionType="Notify"
+                  name="IgnoreNullValuedFields">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to ignore those fields that have no value changes in the target system. "
+                  expressionType="Notify"
+                  name="IgnoreUnchangedFields">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specify whether to remove those invalid characters before writing to CDS/CRM."
+                  expressionType="Notify"
+                  name="RemoveInvalidCharacters">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specify the flag field(s) that are used to track the source of changes. The field(s) will not posted to CDS/CRM server unless there are changes to other fields if specified. &quot;Ignore Unchange Fields&quot; option is required in order for the specified flag field(s) to work. "
+                  expressionType="Notify"
+                  name="ChangeFlagFields"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies what action will be taken when multiple matches are found with Upsert action."
+                  expressionType="Notify"
+                  name="HandlingOfMultipleMatches"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.HandlingOfMultipleMatches">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify whether to use optimizations when there are duplicate records form the source system."
+                  expressionType="Notify"
+                  name="OptimizationOnSourceDuplicates"
+                  typeConverter="KingswaySoft.IntegrationToolkit.Common.DescriptiveEnumTypeConverter`1[[KingswaySoft.IntegrationToolkit.DynamicsCrm.OptimizationOnSourceDuplicates">0</property>
+                <property
+                  dataType="System.String"
+                  description="Workflow or action to be executed."
+                  expressionType="Notify"
+                  name="WorkflowAction"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of records to be sent to CDS/Dynamics CRM server in each service call."
+                  expressionType="Notify"
+                  name="BatchSize">100</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the total number or concurrent threads to write to CDS/CRM server simultaneously. "
+                  expressionType="Notify"
+                  name="ConcurrentWritingThreadsInTotal">20</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether datetime values should be sent to CDS/CRM server in UTC format."
+                  expressionType="Notify"
+                  name="SendDateTimeInUtcFormat">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specify whether to bypass synchronous logic, asynchronous logic or, both during writing. "
+                  expressionType="Notify"
+                  name="BypassBusinessLogicExecution"></property>
+                <property
+                  dataType="System.String"
+                  description="Specify the registered plug-in steps that should be bypassed during runtime instead of all synchronous and asynchronous custom logic. "
+                  expressionType="Notify"
+                  name="BypassBusinessLogicExecutionStepIds"></property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.DynamicsCrm.CrmDestinationComponent</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specify whether to use those homogeneous batch operation messages (such as CreateMultiple, UpdateMultiple, DeleteMultiple, etc.) for more efficient batch writing (if supported). "
+                  expressionType="Notify"
+                  name="UseHomogeneousBatchOperationMessages">false</property>
+                <property
+                  dataType="System.String"
+                  description="Alternate Key to be used for Upsert or Update action."
+                  expressionType="Notify"
+                  name="AlternateKey">crm4_propertyidkey</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Connections[DynamicsCRM]"
+                  connectionManagerID="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dynamics CRM Connection Manager]"
+                  description="Dynamics CRM Connection Manager"
+                  name="DynamicsCRM" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Average Daily Rate (USD)]"
+                      cachedDataType="r8"
+                      cachedName="Average Daily Rate (USD)"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_averagedailyrateusd]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Average Daily Rate (USD)]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Location]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Location"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_location]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Location]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Number of Rooms]"
+                      cachedDataType="r8"
+                      cachedName="Number of Rooms"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_numberofrooms]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Number of Rooms]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Property Name]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property Name"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_propertyname]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Name]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Property Type]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property Type"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_propertytype]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Type]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[Property ID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property ID"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_externalpropertyid]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property ID]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[ActiveStateCode]"
+                      cachedDataType="i4"
+                      cachedName="ActiveStateCode"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[statecode]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStateCode]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[ActiveStatusCode]"
+                      cachedDataType="i4"
+                      cachedName="ActiveStatusCode"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[statuscode]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStatusCode]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].Columns[NormalizedRating]"
+                      cachedDataType="r8"
+                      cachedName="NormalizedRating"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_ratingstars]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[NormalizedRating]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[createdby]"
+                      dataType="guid"
+                      name="createdby">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Lookup</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes">systemuser</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">false</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_averagedailyrateusd]"
+                      dataType="decimal"
+                      name="crm4_averagedailyrateusd"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Money</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_externalpropertyid]"
+                      dataType="wstr"
+                      length="20"
+                      name="crm4_externalpropertyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_location]"
+                      dataType="wstr"
+                      length="200"
+                      name="crm4_location">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_numberofrooms]"
+                      dataType="i4"
+                      name="crm4_numberofrooms">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_propertyid]"
+                      dataType="guid"
+                      name="crm4_propertyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Uniqueidentifier</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_propertyname]"
+                      dataType="wstr"
+                      length="200"
+                      name="crm4_propertyname">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_propertytype]"
+                      dataType="wstr"
+                      length="100"
+                      name="crm4_propertytype">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">String</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[crm4_ratingstars]"
+                      dataType="decimal"
+                      name="crm4_ratingstars"
+                      scale="1">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Decimal</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[importsequencenumber]"
+                      dataType="i4"
+                      name="importsequencenumber">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">false</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[overriddencreatedon]"
+                      dataType="dbTimeStamp"
+                      name="overriddencreatedon">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">DateTime</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">false</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[statecode]"
+                      dataType="i4"
+                      name="statecode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">State</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[statuscode]"
+                      dataType="i4"
+                      name="statuscode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Status</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[timezoneruleversionnumber]"
+                      dataType="i4"
+                      name="timezoneruleversionnumber">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[transactioncurrencyid]"
+                      dataType="guid"
+                      name="transactioncurrencyid">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Lookup</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes">transactioncurrency</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input].ExternalColumns[utcconversiontimezonecode]"
+                      dataType="i4"
+                      name="utcconversiontimezonecode">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="FieldType">Integer</property>
+                        <property
+                          dataType="System.String"
+                          name="LookupTypes"></property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Createable">true</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="Updateable">true</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Default Output]"
+                  exclusionGroup="1"
+                  name="Default Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Default Output].Columns[SavedRecordId]"
+                      dataType="guid"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Default Output].Columns[SavedRecordId]"
+                      name="SavedRecordId" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Default Output].Columns[IsNew]"
+                      dataType="bool"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Default Output].Columns[IsNew]"
+                      name="IsNew" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True" />
+                </output>
+                <output
+                  refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Error Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="2048"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Upsert Properties from Excel\Properties Excel source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Properties Excel source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Properties$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Upsert Properties from Excel\Properties Excel source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property ID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property ID]"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property ID]"
+                      name="Property ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property Name]"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Name]"
+                      name="Property Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property Type]"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Type]"
+                      name="Property Type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Number of Rooms]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Number of Rooms]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Number of Rooms]"
+                      name="Number of Rooms"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Location]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Location]"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Location]"
+                      name="Location"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Average Daily Rate (USD)]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Average Daily Rate (USD)]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Average Daily Rate (USD)]"
+                      name="Average Daily Rate (USD)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Rating (Stars)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Rating (Stars)]"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Rating (Stars)]"
+                      name="Rating (Stars)"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property ID" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property Name]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Name" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Property Type]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Type" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Number of Rooms]"
+                      dataType="r8"
+                      name="Number of Rooms" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Location]"
+                      dataType="wstr"
+                      length="255"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Average Daily Rate (USD)]"
+                      dataType="r8"
+                      name="Average Daily Rate (USD)" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].ExternalColumns[Rating (Stars)]"
+                      dataType="wstr"
+                      length="255"
+                      name="Rating (Stars)" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property ID]"
+                      name="Property ID" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property Name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property Name]"
+                      name="Property Name" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property Type]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Property Type]"
+                      name="Property Type" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Number of Rooms]"
+                      dataType="r8"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Number of Rooms]"
+                      name="Number of Rooms" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Location]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Location]"
+                      name="Location" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Average Daily Rate (USD)]"
+                      dataType="r8"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Average Daily Rate (USD)]"
+                      name="Average Daily Rate (USD)" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Rating (Stars)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[Rating (Stars)]"
+                      name="Rating (Stars)" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Upsert Properties from Excel\Set Property Active"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Property Active"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Upsert Properties from Excel\Set Property Active.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Inputs[Derived Column Input].Columns[Rating (Stars)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Rating (Stars)"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Rating (Stars)]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Set Property Active.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStateCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStateCode]"
+                      name="ActiveStateCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStatusCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStatusCode]"
+                      name="ActiveStatusCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)1</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[NormalizedRating]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[NormalizedRating]"
+                      name="NormalizedRating"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_R8)#{Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Rating (Stars)]} / 10.0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_R8)[Rating (Stars)] / 10.0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Upsert Properties from Excel\Set Property Active.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Upsert Properties from Excel\Write Upsert Error Log"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="9242"
+              name="Write Upsert Error Log"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Upsert Error Log Connection]"
+                  connectionManagerRefId="Package.ConnectionManagers[Upsert Error Log Connection]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Property ID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property ID"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property ID]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property ID]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Property Name]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property Name"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property Name]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Name]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Property Type]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Property Type"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property Type]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Property Type]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Number of Rooms]"
+                      cachedDataType="r8"
+                      cachedName="Number of Rooms"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Number of Rooms]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Number of Rooms]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Location]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Location"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Location]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Location]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Average Daily Rate (USD)]"
+                      cachedDataType="r8"
+                      cachedName="Average Daily Rate (USD)"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Average Daily Rate (USD)]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Average Daily Rate (USD)]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[Rating (Stars)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Rating (Stars)"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Rating (Stars)]"
+                      lineageId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output].Columns[Rating (Stars)]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ActiveStateCode]"
+                      cachedDataType="i4"
+                      cachedName="ActiveStateCode"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ActiveStateCode]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStateCode]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ActiveStatusCode]"
+                      cachedDataType="i4"
+                      cachedName="ActiveStatusCode"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ActiveStatusCode]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[ActiveStatusCode]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[NormalizedRating]"
+                      cachedDataType="r8"
+                      cachedName="NormalizedRating"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[NormalizedRating]"
+                      lineageId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output].Columns[NormalizedRating]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorColumn]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ErrorMessage]"
+                      cachedDataType="wstr"
+                      cachedLength="2048"
+                      cachedName="ErrorMessage"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorMessage]"
+                      lineageId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output].Columns[ErrorMessage]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ErrorOperation]"
+                      cachedDataType="wstr"
+                      cachedLength="6"
+                      cachedName="ErrorOperation"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorOperation]"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorOperation]" />
+                    <inputColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].Columns[ErrorLoggedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ErrorLoggedAt"
+                      externalMetadataColumnId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorLoggedAt]"
+                      lineageId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output].Columns[ErrorLoggedAt]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property ID]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property ID" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property Name]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Name" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Property Type]"
+                      dataType="wstr"
+                      length="255"
+                      name="Property Type" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Number of Rooms]"
+                      dataType="r8"
+                      name="Number of Rooms" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Location]"
+                      dataType="wstr"
+                      length="255"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Average Daily Rate (USD)]"
+                      dataType="r8"
+                      name="Average Daily Rate (USD)" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[Rating (Stars)]"
+                      dataType="wstr"
+                      length="255"
+                      name="Rating (Stars)" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ActiveStateCode]"
+                      dataType="i4"
+                      name="ActiveStateCode" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ActiveStatusCode]"
+                      dataType="i4"
+                      name="ActiveStatusCode" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[NormalizedRating]"
+                      dataType="r8"
+                      name="NormalizedRating" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorMessage]"
+                      dataType="wstr"
+                      length="2048"
+                      name="ErrorMessage" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorOperation]"
+                      dataType="wstr"
+                      length="6"
+                      name="ErrorOperation" />
+                    <externalMetadataColumn
+                      refId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input].ExternalColumns[ErrorLoggedAt]"
+                      dataType="dbTimeStamp"
+                      name="ErrorLoggedAt" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Upsert Properties from Excel.Paths[Derived Column Output]"
+              endId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Inputs[Input]"
+              name="Derived Column Output"
+              startId="Package\Upsert Properties from Excel\Set Property Active.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Upsert Properties from Excel.Paths[Derived Column Output1]"
+              endId="Package\Upsert Properties from Excel\Write Upsert Error Log.Inputs[Flat File Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Upsert Properties from Excel\Add Upsert Error Context.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Upsert Properties from Excel.Paths[Error Output]"
+              endId="Package\Upsert Properties from Excel\Add Upsert Error Context.Inputs[Derived Column Input]"
+              name="Error Output"
+              startId="Package\Upsert Properties from Excel\Dynamics CRM Destination.Outputs[Error Output]" />
+            <path
+              refId="Package\Upsert Properties from Excel.Paths[Excel Source Output]"
+              endId="Package\Upsert Properties from Excel\Set Property Active.Inputs[Derived Column Input]"
+              name="Excel Source Output"
+              startId="Package\Upsert Properties from Excel\Properties Excel source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0E8869DA-58D3-487E-9B0D-96F88FA01DA7}"
+      DTS:From="Package\Upsert Properties from Excel"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Deactivate Properties Missing from Excel" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="211.2,41.6"
+          Id="Package\Upsert Properties from Excel"
+          TopLeft="152.499991667768,69.333332851198" />
+        <NodeLayout
+          Size="268,41.6"
+          Id="Package\Deactivate Properties Missing from Excel"
+          TopLeft="123.333326594697,151.666665611996" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="257.716659131233,110.933332851198">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.7333327607976"
+              Start="0,0"
+              End="0,33.2333327607976">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.2333327607976" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Upsert Properties from Excel">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\Upsert Properties from Excel\Properties Excel source"
+          TopLeft="270.833318535653,136.933332381116" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Upsert Properties from Excel\Dynamics CRM Destination"
+          TopLeft="264.166652233237,278.199998065432" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Upsert Properties from Excel\Set Property Active"
+          TopLeft="287.499984291694,211.466665196154" />
+        <EdgeLayout
+          Id="Package\Upsert Properties from Excel.Paths[Excel Source Output]"
+          TopLeft="367.966651413673,178.533332381116">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.9333328150378"
+              Start="0,0"
+              End="0,25.4333328150378">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.4333328150378" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-17.83447265625,7.99352187626891,35.6689453125,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Upsert Properties from Excel.Paths[Derived Column Output]"
+          TopLeft="369.033318262465,253.066665196154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,25.1333328692781"
+              Start="0,0"
+              End="0,17.6333328692781">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6333328692781" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-17.83447265625,4.09352190338907,35.6689453125,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Upsert Properties from Excel\Add Upsert Error Context"
+          TopLeft="272.499985111257,357.93333084431" />
+        <EdgeLayout
+          Id="Package\Upsert Properties from Excel.Paths[Error Output]"
+          TopLeft="368.333318672247,319.799998065432">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.1333327788776"
+              Start="0,0"
+              End="0,30.6333327788776">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6333327788776" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-28.33638671875,9.59986951443881,56.6727734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Upsert Properties from Excel\Write Upsert Error Log"
+          TopLeft="284.166651140485,426.199997125268" />
+        <EdgeLayout
+          Id="Package\Upsert Properties from Excel.Paths[Derived Column Output1]"
+          TopLeft="372.533318125871,399.53333084431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.6666662809584"
+              Start="0,0"
+              End="0,19.1666662809584">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.1666662809584" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Upsert Properties from Excel\Properties Excel source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Deactivate Properties Missing from Excel">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs"
+          TopLeft="603.999990999699,134.999997988343" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Active Dataverse Properties"
+          TopLeft="250.999996259809,135.999997973442" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Normalize CRM Property ID"
+          TopLeft="251.999996244907,234.999996498227" />
+        <NodeLayout
+          Size="208.8,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Normalize Excel Property ID"
+          TopLeft="603.999990999699,234.999996498227" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Sort CRM Property IDs"
+          TopLeft="269.999995976686,330.799995142222" />
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Sort Excel Property IDs"
+          TopLeft="620.999990746379,328.599995544553" />
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Primary Output]"
+          TopLeft="355.099996252358,177.599997973442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.399998524785"
+              Start="0,0"
+              End="0,49.899998524785">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.899998524785" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Excel Source Output]"
+          TopLeft="706.599990999699,176.599997988343">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.399998509884"
+              Start="0,0"
+              End="0,50.899998509884">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.899998509884" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Data Conversion Output]"
+          TopLeft="358.799996110797,276.599996498227">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.1999986439943"
+              Start="0,0"
+              End="0,46.6999986439943">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.6999986439943" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Data Conversion Output1]"
+          TopLeft="711.299990873039,276.599996498227">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51.9999990463257"
+              Start="0,0"
+              End="0,44.4999990463257">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.4999990463257" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Merge Join"
+          TopLeft="459.999993145466,412.599994590879" />
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Sort Output]"
+          TopLeft="361.999995976686,372.399995142222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="162.799997168779,40.199999448657"
+              Start="0,0"
+              End="162.799997168779,32.699999448657">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.0999997243285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.0999997243285"
+                    Point2="0,20.0999997243285"
+                    Point3="4,20.0999997243285" />
+                  <mssgle:LineSegment
+                    End="158.799997168779,20.0999997243285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="158.799997168779,20.0999997243285"
+                    Point2="162.799997168779,20.0999997243285"
+                    Point3="162.799997168779,24.0999997243285" />
+                  <mssgle:LineSegment
+                    End="162.799997168779,32.699999448657" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Sort Output1]"
+          TopLeft="714.199990746379,370.199995544553">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-169.133330934247,42.3999990463255"
+              Start="0,0"
+              End="-169.133330934247,34.8999990463255">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1297555323344" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.1297555323344"
+                    Point2="0,25.1297555323344"
+                    Point3="-4,25.1297555323344" />
+                  <mssgle:LineSegment
+                    End="-165.133330934247,25.1297555323344" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-165.133330934247,25.1297555323344"
+                    Point2="-169.133330934247,25.1297555323344"
+                    Point3="-169.133330934247,29.1297555323344" />
+                  <mssgle:LineSegment
+                    End="-169.133330934247,34.8999990463255" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Conditional Split"
+          TopLeft="452.999993249774,483.199994754791" />
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Merge Join Output]"
+          TopLeft="527.29999319762,454.199994590879">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.0000001639128"
+              Start="0,0"
+              End="0,21.5000001639128">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5000001639128" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Set Property Inactive"
+          TopLeft="444.999993368983,552.399994784593" />
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[MissingFromExcel]"
+          TopLeft="530.999993309379,524.799994754791">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.6000000298021"
+              Start="0,0"
+              End="0,20.1000000298021">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1000000298021" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.12712890625,4.21845704615106,78.2542578125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="230.4,41.6"
+          Id="Package\Deactivate Properties Missing from Excel\Deactivate Property in Dataverse"
+          TopLeft="423.999993681908,621.199994784594" />
+        <EdgeLayout
+          Id="Package\Deactivate Properties Missing from Excel.Paths[Derived Column Output]"
+          TopLeft="535.699993525446,593.999994784593">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.2000000000002"
+              Start="0,0"
+              End="0,19.7000000000002">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.7000000000002" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Deactivate Properties Missing from Excel\Current Excel Property IDs">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
